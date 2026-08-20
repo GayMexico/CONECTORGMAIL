@@ -1,1 +1,185 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: #0b0f14;
+  --color-panel: #111720;
+  --color-panel2: #161e29;
+  --color-raise: #1b2532;
+  --color-line: #222d3b;
+  --color-line2: #31405245;
+  --color-fog: #e9eef4;
+  --color-fog2: #a7b4c4;
+  --color-fog3: #64748b;
+
+  --color-brand: #ea4335;
+  --color-brand-hi: #ff6f61;
+  --color-gblue: #6ba3f7;
+  --color-ggreen: #43bd6e;
+  --color-gyellow: #fbbc04;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fog);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ea4335;
+  color: #fff7f5;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3646 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2b3646;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- fondo por capas ---------- */
+.bg-grid {
+  background-image: linear-gradient(to right, #1c26341f 1px, transparent 1px),
+    linear-gradient(to bottom, #1c26341f 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, black 30%, transparent 78%);
+  animation: pan-grid 90s linear infinite;
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+/* ---------- animaciones ---------- */
+@keyframes pan-grid {
+  from { background-position: 0 0; }
+  to { background-position: 440px 880px; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-26px); }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(-8deg); }
+  50% { transform: translate(24px, -34px) rotate(7deg); }
+  100% { transform: translate(0, 0) rotate(-8deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  50% { box-shadow: 0 0 0 6px transparent; opacity: 0.75; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ecg {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes blink-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes bar-breathe {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.965); }
+}
+
+.anim-float { animation: float-y 9s ease-in-out infinite; }
+.anim-drift { animation: drift 16s ease-in-out infinite; }
+.anim-slide-in { animation: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-rise { animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop { animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-spin { animation: spin 0.9s linear infinite; }
+.anim-ecg {
+  stroke-dasharray: 240;
+  animation: ecg 3.2s linear infinite;
+}
+.anim-caret { animation: blink-caret 1.1s step-end infinite; }
+.anim-bar { transform-origin: left; animation: bar-breathe 4s ease-in-out infinite; }
+
+.dot-live {
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- detalle ---------- */
+.tile-shadow {
+  box-shadow: 0 1px 0 #ffffff0a inset, 0 24px 60px -30px #000000cc;
+}
+
+.press:active {
+  transform: scale(0.965);
+}
+
+.focusable:focus-visible {
+  outline: 2px solid #ea4335;
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
